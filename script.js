@@ -33,7 +33,7 @@ const characters = [
     english: "Deadpool",
     actor: "Ryan Reynolds",
     image: "ryan-reynolds.jpg",
-    facts: ["穿著紅色緊身衣，嘴上總是停不下來。", "使用兩把武士刀，超級治癒能力讓不會死。"],
+    facts: ["穿著紅色緊身衣，嘴上總是停不下來。", "使用兩把武士刀，超級治癒能力讓其變成不死之身。"],
   },
   {
     universe: "xmen",
