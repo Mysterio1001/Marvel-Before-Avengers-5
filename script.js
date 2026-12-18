@@ -419,6 +419,51 @@ const characters = [
     image: "owen-wilson.jpg",
     facts: ["時間變異管理局 TVA 的探員。", "與洛基並肩行動，是洛基信任的好友。"],
   },
+  {
+    universe: "earth616",
+    universeName: "616 主宇宙",
+    universeCode: "EARTH-616",
+    team: "其他角色",
+    name: "卡特探員",
+    identity: "佩姬・卡特",
+    english: "Agent Carter",
+    actor: "Hayley Atwell",
+    image: "peggy-carter.jpg",
+    imageAlt: "海莉・艾特沃飾演的卡特探員，身穿綠色軍服。",
+    imageSource: "https://en.wikipedia.org/wiki/Peggy_Carter_(Marvel_Cinematic_Universe)",
+    imageSourceName: "Wikipedia",
+    facts: ["與回到過去的美國隊長相愛並育有一子。"],
+  },
+  {
+    universe: "earth616",
+    universeName: "616 主宇宙",
+    universeCode: "EARTH-616",
+    team: "其他角色",
+    name: "愛",
+    identity: "弒神者之女",
+    english: "Love",
+    actor: "India Rose Hemsworth",
+    image: "love.jpg",
+    imageAlt: "《雷神索爾：愛與雷霆》中的愛。",
+    imageSource: "https://www.themoviedb.org/movie/616037-thor-love-and-thunder/images/backdrops",
+    imageSourceName: "TMDB",
+    facts: ["弒神者之女。", "弒神者死後，成為雷神索爾的養女。"],
+  },
+  {
+    universe: "fantastic",
+    universeName: "驚奇 4 超人宇宙",
+    universeCode: "EARTH-828",
+    team: "其他角色",
+    name: "福蘭克林",
+    identity: "福蘭克林・理查斯",
+    english: "Franklin Richards",
+    actor: "Ada Scott",
+    image: "franklin-richards.jpg",
+    imageAlt: "《驚奇 4 超人：第一步》中的福蘭克林・理查斯。",
+    imageSource: "https://www.themoviedb.org/movie/617126-the-fantastic-4-first-steps/images/backdrops",
+    imageSourceName: "TMDB",
+    facts: ["神奇先生和隱形女之子。", "擁有強大的宇宙超能力。"],
+  },
 ];
 
 const universeOrder = ["travelers", "spider", "xmen", "fantastic", "earth616"];
@@ -452,7 +497,7 @@ function createCharacterCard(character) {
 
   const image = document.createElement("img");
   image.src = `public/images/${character.image}`;
-  image.alt = `${character.name} 飾演者 ${character.actor}`;
+  image.alt = character.imageAlt || `${character.name} 飾演者 ${character.actor}`;
   image.loading = "lazy";
   image.decoding = "async";
   image.addEventListener("error", () => portrait.classList.add("is-missing"), { once: true });
@@ -466,11 +511,11 @@ function createCharacterCard(character) {
   const actorLabel = document.createElement("span");
   actorLabel.textContent = `由 ${character.actor} 飾演`;
   const sourceLink = document.createElement("a");
-  sourceLink.href = `https://commons.wikimedia.org/w/index.php?search=${encodeURIComponent(character.actor)}&title=Special:MediaSearch&go=Go&type=image`;
+  sourceLink.href = character.imageSource || `https://commons.wikimedia.org/w/index.php?search=${encodeURIComponent(character.actor)}&title=Special:MediaSearch&go=Go&type=image`;
   sourceLink.target = "_blank";
   sourceLink.rel = "noopener noreferrer";
-  sourceLink.textContent = "Wikimedia 來源 ↗";
-  sourceLink.setAttribute("aria-label", `${character.actor} 的 Wikimedia Commons 照片來源，於新分頁開啟`);
+  sourceLink.textContent = `${character.imageSourceName || "Wikimedia"} 來源 ↗`;
+  sourceLink.setAttribute("aria-label", `${character.name} 的照片來源，於新分頁開啟`);
   imageCaption.append(actorLabel, sourceLink);
 
   portrait.append(imageFallback, image, imageTopline, imageCaption);
