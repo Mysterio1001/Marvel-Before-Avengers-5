@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#11120f" />
+    <meta name="description" content="漫威多重宇宙角色圖鑑，依照宇宙與隊伍整理英雄、反派和角色能力。" />
+    <title>漫威多重宇宙角色圖鑑</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="wordmark" href="#top" aria-label="漫威多重宇宙角色圖鑑首頁">
+        <span class="wordmark-mark">M</span>
+        <span class="wordmark-copy"><span>MARVEL</span><span>MULTIVERSE ARCHIVE</span></span>
+      </a>
+      <a class="header-link" href="#directory">瀏覽角色 <span aria-hidden="true">↘</span></a>
+    </header>
+
+    <main id="top">
+      <section class="hero" aria-labelledby="page-title">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="eyebrow-line"></span> A FIELD GUIDE TO THE MULTIVERSE</p>
+          <h1 id="page-title">漫威多重宇宙<br /><span>角色圖鑑</span></h1>
+          <p class="hero-description">從蜘蛛人、X 戰警到 616 主宇宙，沿著宇宙與隊伍，認識每位英雄的身分與能力。</p>
+          <a class="hero-cta" href="#directory">進入角色名冊 <span aria-hidden="true">↓</span></a>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="orbit orbit-one"></div>
+          <div class="orbit orbit-two"></div>
+          <div class="orbit orbit-three"></div>
+          <div class="hero-core">616</div>
+          <span class="orbit-label orbit-label-top">EARTH</span>
+          <span class="orbit-label orbit-label-bottom">BEYOND THE FRAME</span>
+          <span class="orbit-dot dot-one"></span>
+          <span class="orbit-dot dot-two"></span>
+          <span class="orbit-dot dot-three"></span>
+        </div>
+        <div class="hero-index" aria-hidden="true"><span>01</span><span>—</span><span>∞</span></div>
+      </section>
+
+      <section class="directory" id="directory" aria-labelledby="directory-title">
+        <div class="directory-heading">
+          <div>
+            <p class="eyebrow eyebrow-dark"><span class="eyebrow-line"></span> CHARACTER INDEX</p>
+            <h2 id="directory-title">角色名冊</h2>
+          </div>
+          <p class="directory-intro">依宇宙瀏覽，或搜尋角色、身分與能力。</p>
+        </div>
+
+        <div class="controls">
+          <div class="universe-filters" role="group" aria-label="依宇宙篩選">
+            <button class="filter-button is-active" type="button" data-universe="all" aria-pressed="true">全部宇宙</button>
+            <button class="filter-button" type="button" data-universe="travelers" aria-pressed="false">穿越者</button>
+            <button class="filter-button" type="button" data-universe="spider" aria-pressed="false">蜘蛛人</button>
+            <button class="filter-button" type="button" data-universe="xmen" aria-pressed="false">X 戰警・10005</button>
+            <button class="filter-button" type="button" data-universe="fantastic" aria-pressed="false">驚奇 4 超人・828</button>
+            <button class="filter-button" type="button" data-universe="earth616" aria-pressed="false">616 主宇宙</button>
+          </div>
+          <label class="search-box">
+            <span class="search-icon" aria-hidden="true">⌕</span>
+            <span class="visually-hidden">搜尋角色</span>
+            <input id="search-input" type="search" placeholder="搜尋角色、演員或能力" autocomplete="off" />
+            <kbd>/</kbd>
+          </label>
+        </div>
+
+        <div class="results-line">
+          <p id="result-count" aria-live="polite">載入角色中…</p>
+          <span>FILED BY UNIVERSE</span>
+        </div>
+        <div id="character-list" class="character-list"></div>
+        <div id="empty-state" class="empty-state" hidden>
+          <span class="empty-mark" aria-hidden="true">∅</span>
+          <p>沒有符合條件的角色</p>
+          <button id="clear-filters" type="button">清除搜尋與篩選</button>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-brand"><span class="wordmark-mark">M</span><span>THE MULTIVERSE, ON FILE.</span></div>
+      <p>照片為各角色飾演者肖像，圖片來源與著作權歸 Wikimedia Commons 及原權利人所有。本專案與 Marvel、Wikimedia Commons 無隸屬關係。</p>
+      <a href="#top">回到頂端 ↑</a>
+    </footer>
+  </body>
+</html>
